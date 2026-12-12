@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import logo from "@/assets/logo.png";
 import type { NavLink } from "@/lib/sanityQueries";
+import { SITE_NAME } from "@/lib/site";
 import { ConfigurableNavLink } from "@/components/layout/ConfigurableNavLink";
 
 export interface HeaderProps {
@@ -19,7 +20,8 @@ export function Header({ navLinks }: HeaderProps) {
     <header className="sticky top-0 z-50 border-b border-border/60 bg-background/90 backdrop-blur-xl">
       <div className="container flex h-[4.25rem] items-center justify-between md:h-[5rem]">
         <Link href="/" className="flex items-center gap-3">
-          <img src={logo.src} alt="Milton Qur'an Institute" className="h-10 w-auto md:h-11" />
+          <img src={logo.src} alt="" className="h-10 w-auto md:h-11" />
+          <span className="whitespace-nowrap text-lg font-semibold text-navy">{SITE_NAME}</span>
         </Link>
 
         {navLinks.length > 0 && (

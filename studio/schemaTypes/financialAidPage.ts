@@ -18,7 +18,7 @@ export const financialAidStep = defineType({
 export const financialAidPage = defineType({
   name: 'financialAidPage',
   type: 'document',
-  title: 'Scholarship Page',
+  title: 'Ilm Fund Homepage',
   groups: [
     { name: 'hero', title: 'Hero' },
     { name: 'sections', title: 'Sections' },
@@ -32,7 +32,7 @@ export const financialAidPage = defineType({
       type: 'string',
       title: 'Hero Eyebrow',
       group: 'hero',
-      initialValue: '— Zayd ibn Thābit Scholarship —',
+      initialValue: '— Ilm Fund —',
     }),
     defineField({
       name: 'heroTitle',
@@ -182,7 +182,7 @@ export const financialAidPage = defineType({
     defineField({
       name: 'closingDonateCta',
       type: 'ctaButton',
-      title: 'Donate button',
+      title: 'Support button',
       group: 'closing',
     }),
     defineField({

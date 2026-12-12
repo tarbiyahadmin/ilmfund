@@ -82,6 +82,7 @@ export interface FormPageDoc {
   slug: string;
   intro?: unknown[];
   embedFormUrl?: string;
+  embedMinWidth?: number;
   seo?: SeoData;
 }
 
@@ -145,6 +146,7 @@ const FORM_PAGE_BY_SLUG_QUERY = `*[_type == "formPage" && slug.current == $slug]
   "slug": slug.current,
   intro,
   embedFormUrl,
+  embedMinWidth,
   seo{ seoTitle, metaDescription }
 }`;
 

@@ -5,6 +5,7 @@ import { motion } from "framer-motion";
 import { PortableText } from "@portabletext/react";
 import { PageTitle } from "@/components/layout/PageTitle";
 import { DecorativeArabic } from "@/components/layout/DecorativeArabic";
+import { JotformFrame } from "@/components/forms/JotformFrame";
 import { getJotformEmbedUrl } from "@/lib/jotform";
 
 const fadeUp = {
@@ -17,6 +18,7 @@ export interface FormPageShellProps {
   intro?: unknown[];
   /** Raw Jotform URL or ID from CMS */
   embedSource?: string;
+  embedMinWidth?: number;
   missingEmbedMessage?: string;
 }
 
@@ -27,6 +29,7 @@ export function FormPageShell({
   title,
   intro,
   embedSource,
+  embedMinWidth,
   missingEmbedMessage = "This form is not available right now. Please try again later or contact us.",
 }: FormPageShellProps) {
   const embedUrl = getJotformEmbedUrl(embedSource);
@@ -53,13 +56,7 @@ export function FormPageShell({
 
         {embedUrl ? (
           <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} className="w-full">
-            <iframe
-              title={title}
-              src={embedUrl}
-              className="block min-h-[85vh] w-full border-0"
-              loading="lazy"
-              allow="geolocation; microphone; camera; fullscreen"
-            />
+            <JotformFrame key={embedUrl} title={title} src={embedUrl} minimumWidth={embedMinWidth} />
           </motion.div>
         ) : (
           <p className="text-center text-sm text-muted-foreground">{missingEmbedMessage}</p>

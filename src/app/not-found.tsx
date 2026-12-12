@@ -3,10 +3,11 @@ import Link from "next/link";
 import { PageTitle } from "@/components/layout/PageTitle";
 import { DecorativeArabic } from "@/components/layout/DecorativeArabic";
 import { buildPageMetadata } from "@/lib/seo";
+import { SITE_NAME } from "@/lib/site";
 
 export const metadata: Metadata = buildPageMetadata({
   fallbackTitle: "Page not found",
-  fallbackDescription: "The page you requested could not be found on Ilm Fund Scholarship.",
+  fallbackDescription: `The page you requested could not be found on ${SITE_NAME}.`,
   path: "/404",
 });
 
@@ -20,7 +21,7 @@ export default function NotFound() {
           href="/"
           className="mt-10 text-base font-medium text-primary underline underline-offset-4 hover:text-gold-light md:mt-12"
         >
-          Return to Scholarship
+          Return to {SITE_NAME}
         </Link>
       </div>
     </div>

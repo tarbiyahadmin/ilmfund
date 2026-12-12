@@ -57,6 +57,7 @@ export default async function FormPage({ params }: { params: Promise<{ slug: str
       title={page.title}
       intro={page.intro}
       embedSource={page.embedFormUrl}
+      embedMinWidth={page.embedMinWidth}
     />
   );
 }

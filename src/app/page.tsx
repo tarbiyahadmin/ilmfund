@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { getScholarshipPage, getSiteSettings } from "@/lib/sanityQueries";
 import { buildPageMetadata, scholarshipStructuredData } from "@/lib/seo";
 import { buildFallbackImageUrls } from "@/lib/images";
+import { SITE_NAME } from "@/lib/site";
 import { ScholarshipPage } from "@/components/pages/ScholarshipPage";
 
 export const dynamic = "force-static";
@@ -11,7 +12,7 @@ export async function generateMetadata(): Promise<Metadata> {
 
   return buildPageMetadata({
     seo: page?.seo,
-    fallbackTitle: "Zayd ibn Thābit Scholarship",
+    fallbackTitle: SITE_NAME,
     path: "/",
   });
 }

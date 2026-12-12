@@ -6,6 +6,7 @@ import { PortableText } from "@portabletext/react";
 import type { ScholarshipPage as ScholarshipPageData, Hadith } from "@/lib/sanityQueries";
 import { resolveSectionImageUrl } from "@/lib/images";
 import { resolveCtaButtonTarget } from "@/lib/ctaDestinations";
+import { SITE_NAME } from "@/lib/site";
 import { PageTitle } from "@/components/layout/PageTitle";
 import { DecorativeArabic } from "@/components/layout/DecorativeArabic";
 import { ImageSoftFade } from "@/components/ui/ImageSoftFade";
@@ -28,13 +29,13 @@ const heroStagger = {
   },
 };
 
-const DEFAULT_HERO_EYEBROW = "— Zayd ibn Thābit Scholarship —";
+const DEFAULT_HERO_EYEBROW = `— ${SITE_NAME} —`;
 const DEFAULT_HERO_TITLE = "Opening Doors to Qur'anic Education";
 const DEFAULT_HERO_SUBTITLE =
   "Financial circumstances should not stand between a sincere learner and sound Qur'anic education. Explore how our scholarship can support your family's journey.";
 
 const DEFAULT_OVERVIEW_TITLE = "Scholarship overview";
-const DEFAULT_OVERVIEW_BODY = `The Zayd ibn Thābit Scholarship reflects our belief that financial circumstances should not stand between a sincere learner and sound Qur'anic education. Awards are funded through community generosity and administered with care, discretion, and fairness.
+const DEFAULT_OVERVIEW_BODY = `The ${SITE_NAME} reflects our belief that financial circumstances should not stand between a sincere learner and sound Qur'anic education. Awards are funded through community generosity and administered with care, discretion, and fairness.
 
 Whether your family is enrolling in weekend enrichment or a structured full-time track, we invite you to explore this pathway and speak with us early in your planning.`;
 

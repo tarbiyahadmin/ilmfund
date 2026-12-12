@@ -3,7 +3,13 @@ import { getSiteUrl, SITE_NAME } from "@/lib/site";
 import type { SeoData } from "@/lib/sanityQueries";
 
 const DEFAULT_DESCRIPTION =
-  "Financial assistance for Qur'anic education through the Zayd ibn Thābit Scholarship at Milton Qur'an Institute.";
+  "The Ilm Fund helps students and families access Qur’anic and Islamic education through financial assistance.";
+const SOCIAL_IMAGE = {
+  url: "/banner.png",
+  width: 1731,
+  height: 909,
+  alt: SITE_NAME,
+};
 
 export function buildPageMetadata({
   seo,
@@ -22,7 +28,7 @@ export function buildPageMetadata({
   const canonical = `${siteUrl}${path.startsWith("/") ? path : `/${path}`}`;
 
   return {
-    title,
+    title: title === SITE_NAME ? { absolute: title } : title,
     description,
     alternates: {
       canonical,
@@ -34,20 +40,13 @@ export function buildPageMetadata({
       siteName: SITE_NAME,
       title,
       description,
-      images: [
-        {
-          url: "/banner.png",
-          width: 1200,
-          height: 630,
-          alt: SITE_NAME,
-        },
-      ],
+      images: [SOCIAL_IMAGE],
     },
     twitter: {
       card: "summary_large_image",
       title,
       description,
-      images: ["/banner.png"],
+      images: [SOCIAL_IMAGE.url],
     },
   };
 }
@@ -56,7 +55,7 @@ export function buildRootMetadata(): Metadata {
   return {
     metadataBase: new URL(getSiteUrl()),
     title: {
-      default: `Zayd ibn Thābit Scholarship | ${SITE_NAME}`,
+      default: SITE_NAME,
       template: `%s | ${SITE_NAME}`,
     },
     description: DEFAULT_DESCRIPTION,
@@ -73,18 +72,11 @@ export function buildRootMetadata(): Metadata {
       type: "website",
       locale: "en_US",
       siteName: SITE_NAME,
-      images: [
-        {
-          url: "/banner.png",
-          width: 1200,
-          height: 630,
-          alt: SITE_NAME,
-        },
-      ],
+      images: [SOCIAL_IMAGE],
     },
     twitter: {
       card: "summary_large_image",
-      images: ["/banner.png"],
+      images: [SOCIAL_IMAGE.url],
     },
   };
 }
@@ -104,7 +96,7 @@ export function scholarshipStructuredData() {
       },
       {
         "@type": "WebPage",
-        name: `Zayd ibn Thābit Scholarship | ${SITE_NAME}`,
+        name: SITE_NAME,
         url: siteUrl,
         isPartOf: {
           "@type": "WebSite",
@@ -113,7 +105,7 @@ export function scholarshipStructuredData() {
         },
         about: {
           "@type": "EducationalOccupationalProgram",
-          name: "Zayd ibn Thābit Scholarship",
+          name: SITE_NAME,
           provider: {
             "@type": "Organization",
             name: "Milton Qur'an Institute",

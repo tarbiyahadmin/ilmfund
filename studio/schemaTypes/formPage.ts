@@ -17,7 +17,7 @@ export const formPage = defineType({
       title: 'Title',
       group: 'content',
       validation: (r) => r.required(),
-      description: 'Shown above the form (e.g. "Register for Weekend Hifz").',
+      description: 'Shown above the form, such as “Apply for Scholarship” or “Support the Ilm Fund”.',
     }),
     defineField({
       name: 'slug',
@@ -43,7 +43,15 @@ export const formPage = defineType({
       group: 'form',
       validation: (r) => r.required().min(1),
       description:
-        'Full Jotform URL (https://form.jotform.com/…) or form ID only. In Jotform settings, set the thank-you redirect to this site’s /thank-you page.',
+        'Enter the full Jotform URL or the form ID. Use the full URL for secure payment forms hosted at pci.jotform.com. In Jotform settings, set the thank-you redirect to this site’s /thank-you page.',
+    }),
+    defineField({
+      name: 'embedMinWidth',
+      type: 'number',
+      title: 'Minimum form width in pixels',
+      group: 'form',
+      description: 'Optional. Set this if a fixed-width form widget overflows on phones. The embed scales to fit the screen.',
+      validation: (r) => r.integer().positive(),
     }),
     ...seoFields,
   ],

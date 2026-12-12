@@ -12,7 +12,7 @@ const DOCUMENT_TYPES = [
 
 export default defineConfig({
   name: 'default',
-  title: 'Ilm Fund Scholarship',
+  title: 'Ilm Fund',
 
   projectId: 'tl5v5x09',
   dataset: 'production',

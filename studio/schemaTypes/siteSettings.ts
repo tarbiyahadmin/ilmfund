@@ -81,14 +81,14 @@ export const siteSettings = defineType({
         },
       ],
     }),
-    defineField({ name: 'footerCopyright', type: 'string', title: 'Footer Copyright', description: "e.g. © {year} Milton Qur'an Institute. All rights reserved." }),
+    defineField({ name: 'footerCopyright', type: 'string', title: 'Footer Copyright', description: 'e.g. © {year} Ilm Fund. All rights reserved.' }),
     defineField({
       name: 'sectionFallbackImages',
       type: 'array',
       title: 'Section fallback images',
       group: 'footer',
       description:
-        'Rotating fallback photos used when a section image is not set on the Scholarship page. Upload and reorder as needed.',
+        'Rotating fallback photos used when a section image is not set on the homepage. Upload and reorder as needed.',
       of: [{ type: 'image', options: { hotspot: true } }],
     }),
   ],

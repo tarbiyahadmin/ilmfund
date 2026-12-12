@@ -3,6 +3,7 @@
 import { usePathname } from "next/navigation";
 import logo from "@/assets/logo.png";
 import type { NavLink as NavLinkFields, SiteSettings } from "@/lib/sanityQueries";
+import { SITE_NAME } from "@/lib/site";
 import { ConfigurableNavLink } from "@/components/layout/ConfigurableNavLink";
 import { DecorativeArabic } from "@/components/layout/DecorativeArabic";
 
@@ -15,14 +16,14 @@ export function Footer({ siteSettings }: FooterProps) {
 
   const tagline =
     siteSettings?.footerTagline ??
-    "Supporting families in pursuit of Qur'anic education through the Zayd ibn Thābit Scholarship.";
+    `Supporting families in pursuit of Qur'anic education through the ${SITE_NAME}.`;
   const quickLinks = (siteSettings?.footerQuickLinks ?? []) as NavLinkFields[];
   const address = siteSettings?.footerAddress?.trim();
   const phone = siteSettings?.footerPhone?.trim();
   const email = siteSettings?.footerEmail?.trim();
   const socialLinks = siteSettings?.socialLinks ?? [];
   const copyright =
-    siteSettings?.footerCopyright ?? `© ${new Date().getFullYear()} Milton Qur'an Institute. All rights reserved.`;
+    siteSettings?.footerCopyright ?? `© {year} ${SITE_NAME}. All rights reserved.`;
   const copyrightText = copyright.includes("{year}")
     ? copyright.replace("{year}", String(new Date().getFullYear()))
     : copyright;
@@ -37,7 +38,10 @@ export function Footer({ siteSettings }: FooterProps) {
       <div className="container relative z-10 py-12 md:py-16">
         <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-3">
           <div className="space-y-4">
-            <img src={logo.src} alt="Milton Qur'an Institute" className="h-11 w-auto" />
+            <div className="flex items-center gap-3">
+              <img src={logo.src} alt="" className="h-11 w-auto" />
+              <span className="text-lg font-semibold">{SITE_NAME}</span>
+            </div>
             <p className="text-sm leading-relaxed text-secondary-foreground/70">{tagline}</p>
           </div>
 
